@@ -1,0 +1,193 @@
+/* Full-screen gradient background with animation */
+.auth-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top right, var(--bg-card) 0%, var(--bg-dark) 40%);
+  padding: 20px;
+  position: relative;
+}
+
+/* Glass card for login & signup */
+.auth-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 40px 50px;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-xl);
+  max-width: 450px;
+  width: 90%;
+  animation: fadeIn 0.8s ease-out;
+  border: 1px solid var(--glass-border);
+  position: relative;
+  /* important for absolute children if needed */
+}
+
+/* Fade-in effect */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Input group spacing */
+.input-group {
+  margin-bottom: 1.25rem;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  /* Use theme variable */
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.auth-card input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.auth-card button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent-blue);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-card button[type="submit"]:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-card .error {
+  color: var(--accent-red);
+  margin-top: 16px;
+  font-weight: 500;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.auth-extra-links {
+  margin-top: 24px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Sign up / login prompt link */
+.auth-card .link {
+  color: var(--accent-blue);
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.auth-card .link:hover {
+  text-decoration: underline;
+}
+
+/* --- Language Selector Styles --- */
+.lang-select {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  text-align: left;
+  /* Ensure dropdown text aligns left */
+}
+
+.lang-btn {
+  background: var(--bg-card-hover);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.lang-btn:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.lang-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  width: 140px;
+  z-index: 50;
+  animation: fadeIn 0.1s ease-out;
+}
+
+.lang-menu li {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: all 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-menu li:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 30px 20px;
+  }
+
+  .auth-card h2 {
+    font-size: 1.75rem;
+  }
+}

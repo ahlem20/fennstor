@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-main: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* User Palette */
+  --palette-navy: #002f46;
+  --palette-blue-mid: #209ebb;
+  --palette-blue-light: #8ec9e5;
+  --palette-yellow: #fcb614;
+  --palette-orange: #f5851f;
+
+  /* Theme Mapping */
+  --bg-dark: var(--palette-navy);
+  --bg-card: #043954;
+  /* Slightly lighter than navy */
+  --bg-card-hover: #074562;
+  --input-bg: #074562;
+  --border-color: rgba(142, 201, 229, 0.2);
+  /* using light blue with opacity */
+
+  --text-primary: #ffffff;
+  --text-secondary: var(--palette-blue-light);
+
+  --accent-blue: var(--palette-blue-mid);
+  --accent-purple: #8b5cf6;
+  /* Kept for variety, fitting cool tone */
+  --accent-green: #10b981;
+  /* Kept for success states */
+  --accent-orange: var(--palette-orange);
+  --accent-pink: #ec4899;
+  /* Kept for variety */
+  --accent-red: #ef4444;
+  /* Kept for error states */
+  --accent-indigo: #6366f1;
+  /* Kept for variety */
+  --accent-teal: var(--palette-blue-mid);
+  /* Mapped to palette blue */
+  --accent-yellow: var(--palette-yellow);
+
+  --glass-bg: rgba(0, 47, 70, 0.85);
+  /* Navy with opacity */
+  --glass-border: rgba(142, 201, 229, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme='light'] {
+  /* Light Theme - Inverted but using palette */
+  --bg-dark: #f0f9ff;
+  /* Very light blue */
+  --bg-card: #ffffff;
+  --bg-card-hover: #e0f2fe;
+  /* Light blue tint */
+  --input-bg: #e0f2fe;
+  --border-color: #8ec9e5;
+
+  --text-primary: #002f46;
+  /* Navy text */
+  --text-secondary: #00486b;
+  /* Lighter navy */
+
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(0, 47, 70, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 47, 70, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+code {
+  font-family: var(--font-main);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Global RTL Support */
+.rtl {
+  direction: rtl;
+}
+
+/* Common Utility Classes */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+input,
+select,
+textarea {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+input::placeholder,
+select::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 1rem;
+  background-color: var(--bg-card-hover);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.rtl th {
+  text-align: right;
+}
+
+td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,65 @@
+/* Scoped styles for keypad inside sell container - Theme Aware */
+.sell-container .numeric-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.sell-container .keypad-btn {
+    background: var(--bg-card-hover);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    padding: 0;
+    height: 55px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.sell-container .keypad-btn:hover {
+    background: var(--border-color);
+    border-color: var(--text-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.sell-container .keypad-btn:active {
+    background: var(--bg-card);
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.sell-container .clear-btn {
+    color: var(--accent-red);
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.sell-container .clear-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: var(--accent-red);
+}
+
+.sell-container .backspace-btn {
+    color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.sell-container .backspace-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: var(--accent-blue);
+}

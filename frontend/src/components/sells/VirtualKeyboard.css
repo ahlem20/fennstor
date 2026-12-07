@@ -1,0 +1,230 @@
+/* Pro Virtual Keyboard Styling */
+:root {
+    --kb-bg: rgba(15, 23, 42, 0.85);
+    --kb-key-bg: rgba(255, 255, 255, 0.05);
+    --kb-key-hover: rgba(255, 255, 255, 0.12);
+    --kb-key-active: var(--accent-blue);
+    --kb-key-special: rgba(255, 255, 255, 0.08);
+    --kb-border: rgba(255, 255, 255, 0.1);
+}
+
+.virtual-keyboard-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-end;
+    /* Mobile-first, bottom docked */
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+    animation: kb-fade-in 0.3s ease-out;
+}
+
+.virtual-keyboard-container {
+    background: var(--kb-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--kb-border);
+    border-radius: 1.5rem 1.5rem 1rem 1rem;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.4);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: kb-slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+
+@keyframes kb-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes kb-slide-up {
+    from {
+        transform: translateY(100%) scale(0.95);
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Header Section */
+.keyboard-glass-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--kb-border);
+}
+
+.kb-indicator {
+    background: var(--kb-key-special);
+    color: var(--text-primary);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid var(--kb-border);
+}
+
+.kb-close-btn {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.kb-close-btn:hover {
+    background: #ef4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* Grid & Rows */
+.keyboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.kb-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* Keys Styling */
+.kb-key {
+    background: var(--kb-key-bg);
+    border: 1px solid var(--kb-border);
+    border-radius: 0.6rem;
+    color: white;
+    padding: 0.8rem 0;
+    min-width: 3.5rem;
+    flex: 1;
+    max-width: 4.5rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.kb-key:hover {
+    background: var(--kb-key-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.kb-key:active {
+    background: var(--kb-key-active);
+    transform: translateY(1px) scale(0.95);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Special Keys */
+.kb-key.special {
+    background: var(--kb-key-special);
+    color: var(--text-secondary);
+}
+
+.shift-key.active {
+    background: var(--accent-blue);
+    color: white;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+.space-key {
+    flex: 5;
+    max-width: 25rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.enter-key {
+    background: var(--accent-green) !important;
+    color: white !important;
+    min-width: 5rem;
+}
+
+.backspace-key {
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: var(--accent-red) !important;
+}
+
+.lang-key,
+.sym-key {
+    min-width: 4rem;
+    font-size: 1rem;
+}
+
+/* Spacer for staggering */
+.kb-spacer-left {
+    width: 1.75rem;
+}
+
+/* Layout Specifics */
+.layout-ar .kb-key {
+    font-family: var(--font-main, 'Cairo', sans-serif);
+    font-size: 1.3rem;
+}
+
+/* Responsive Scaling */
+@media (max-width: 768px) {
+    .virtual-keyboard-container {
+        padding: 0.75rem;
+        gap: 0.6rem;
+    }
+
+    .kb-key {
+        min-width: 2rem;
+        padding: 0.7rem 0;
+        font-size: 1rem;
+        border-radius: 0.4rem;
+    }
+
+    .kb-row {
+        gap: 0.35rem;
+    }
+
+    .space-key {
+        flex: 4;
+    }
+}
+
+@media (min-width: 1024px) {
+    .virtual-keyboard-overlay {
+        align-items: center;
+        /* Center on desktop */
+    }
+
+    .virtual-keyboard-container {
+        border-radius: 2rem;
+    }
+}
