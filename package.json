@@ -1,0 +1,15 @@
+{
+  "name": "fennstor-web",
+  "version": "1.0.0",
+  "description": "fennStor POS & Store Management Web Application (Single Webserver + MongoDB)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "build": "npm --prefix frontend run build",
+    "start": "node backend/server.js",
+    "dev": "npm --prefix backend run dev",
+    "test": "npm --prefix backend test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
